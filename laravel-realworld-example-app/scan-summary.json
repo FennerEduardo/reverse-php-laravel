@@ -1,0 +1,23 @@
+{
+  "ghkVersion": "3.3.1+d1d2196",
+  "repository": "https://github.com/gothinkster/laravel-realworld-example-app",
+  "commit": "e45c37c8a5f57131c9d239f1fc104c227e66b6ee",
+  "files": 115,
+  "truncated": false,
+  "stack": {
+    "language": "php",
+    "framework": "laravel"
+  },
+  "analyzers": [
+    {
+      "id": "laravel/routes",
+      "maturity": "beta",
+      "evidence": 44,
+      "plugin": "@gherkin-ai/reverse-laravel"
+    }
+  ],
+  "counts": {
+    "http-endpoint": 22,
+    "success-response": 14
+  }
+}
