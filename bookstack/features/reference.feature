@@ -5,6 +5,7 @@
 @aggregate:Reference
 Feature: Reference
   Operations found in the code: GET /books/{bookSlug}/chapter/{chapterSlug}/references, GET /books/{bookSlug}/page/{pageSlug}/references, GET /books/{slug}/references, GET /shelves/{slug}/references.
+  References: JointPermission.
 
   # evidence: ev-edb0633d13 routes/web.php:145
   @query:ListBooksChapterReferences @confidence:strong

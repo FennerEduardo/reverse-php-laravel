@@ -9,7 +9,7 @@ Feature: AuditLog
   # evidence: ev-a6c63c1e5a routes/web.php:249
   @query:ListAuditLogs @confidence:strong
   Scenario: List the audit logs
-    # evidence: ev-c9aa62f9c0 routes/web.php:249
+    # evidence: ev-1953fb0807 app/Activity/Controllers/AuditLogController.php:18, ev-af64447436 app/Activity/Controllers/AuditLogController.php:17, ev-c9aa62f9c0 routes/web.php:249
     Given a signed-in user
     # evidence: ev-a6c63c1e5a routes/web.php:249
     When the user lists the audit logs
@@ -25,3 +25,13 @@ Feature: AuditLog
     When the user lists the audit logs
     # evidence: ev-c9aa62f9c0 routes/web.php:249
     Then the request is denied as unauthorized
+
+  # evidence: ev-a6c63c1e5a routes/web.php:249
+  @query:ListAuditLogs @confidence:strong
+  Scenario: A user without the settings-manage permission cannot list the audit logs
+    # evidence: ev-1953fb0807 app/Activity/Controllers/AuditLogController.php:18, ev-af64447436 app/Activity/Controllers/AuditLogController.php:17
+    Given a user without the "settings-manage" permission
+    # evidence: ev-a6c63c1e5a routes/web.php:249
+    When the user lists the audit logs
+    # evidence: ev-1953fb0807 app/Activity/Controllers/AuditLogController.php:18, ev-af64447436 app/Activity/Controllers/AuditLogController.php:17
+    Then the request is denied as forbidden

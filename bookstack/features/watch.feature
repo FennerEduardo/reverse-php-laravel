@@ -5,11 +5,12 @@
 @aggregate:Watch
 Feature: Watch
   Operations found in the code: PUT /watching/update.
+  References: JointPermission.
 
   # evidence: ev-04c21577f1 routes/web.php:218
   @command:UpdateWatch @confidence:strong
   Scenario: Update a watch
-    # evidence: ev-5afa96b77a routes/web.php:218
+    # evidence: ev-5afa96b77a routes/web.php:218, ev-727c2ae957 app/Activity/Controllers/WatchController.php:15
     Given a signed-in user
     # evidence: ev-04c21577f1 routes/web.php:218
     When the user updates a watch
@@ -25,3 +26,13 @@ Feature: Watch
     When the user updates a watch
     # evidence: ev-5afa96b77a routes/web.php:218
     Then the request is denied as unauthorized
+
+  # evidence: ev-04c21577f1 routes/web.php:218
+  @command:UpdateWatch @confidence:strong
+  Scenario: A user without the receive-notifications permission cannot update a watch
+    # evidence: ev-727c2ae957 app/Activity/Controllers/WatchController.php:15
+    Given a user without the "receive-notifications" permission
+    # evidence: ev-04c21577f1 routes/web.php:218
+    When the user updates a watch
+    # evidence: ev-727c2ae957 app/Activity/Controllers/WatchController.php:15
+    Then the request is denied as forbidden

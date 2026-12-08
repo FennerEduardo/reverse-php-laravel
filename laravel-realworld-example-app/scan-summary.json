@@ -1,5 +1,5 @@
 {
-  "ghkVersion": "3.3.1+d1d2196",
+  "ghkVersion": "3.7.0+bf7e654",
   "repository": "https://github.com/gothinkster/laravel-realworld-example-app",
   "commit": "e45c37c8a5f57131c9d239f1fc104c227e66b6ee",
   "files": 115,
@@ -12,12 +12,17 @@
     {
       "id": "laravel/routes",
       "maturity": "beta",
-      "evidence": 44,
+      "evidence": 120,
       "plugin": "@gherkin-ai/reverse-laravel"
     }
   ],
   "counts": {
-    "http-endpoint": 22,
-    "success-response": 14
+    "authorization-rule": 7,
+    "entity": 4,
+    "http-endpoint": 21,
+    "input-contract": 6,
+    "message-handler": 1,
+    "success-response": 13,
+    "validation-rule": 37
   }
 }

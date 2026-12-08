@@ -7,24 +7,24 @@ Feature: Social
   Operations found in the code: GET /login/service/{socialDriver}, GET /login/service/{socialDriver}/callback, POST /login/service/{socialDriver}/detach, GET /register/service/{socialDriver}.
 
   # evidence: ev-b7fada6cc0 routes/web.php:343
-  @query:LoginSocial @confidence:inferred
-  Scenario: Login the social
+  @query:Login @confidence:inferred
+  Scenario: Log in
     # evidence: ev-b7fada6cc0 routes/web.php:343
-    Given an existing social
+    Given an existing user
     # evidence: ev-b7fada6cc0 routes/web.php:343
-    When the user logins the social
+    When the user logs in
     # evidence: ev-8a366d62f2 routes/web.php:343
-    Then the social is returned
+    Then the user is returned
 
   # evidence: ev-e71ab1c758 routes/web.php:344
-  @query:ListSocials @confidence:inferred
-  Scenario: List the socials
+  @query:ListSociales @confidence:inferred
+  Scenario: List the sociales
     # evidence: ev-e71ab1c758 routes/web.php:344
-    Given an existing social
+    Given an existing sociale
     # evidence: ev-e71ab1c758 routes/web.php:344
-    When the user lists the socials
+    When the user lists the sociales
     # evidence: ev-cad47b6c31 routes/web.php:344
-    Then the socials are returned
+    Then the sociales are returned
 
   # evidence: ev-4456b953c9 routes/web.php:345
   @command:DetachSocial @confidence:strong
@@ -52,7 +52,7 @@ Feature: Social
   @query:ShowRegisterSocialForm @confidence:inferred
   Scenario: Show the register social form
     # evidence: ev-566d03903c routes/web.php:346
-    Given an existing register social form
+    Given an existing social
     # evidence: ev-566d03903c routes/web.php:346
     When the user shows the register social form
     # evidence: ev-6622f1e882 routes/web.php:346

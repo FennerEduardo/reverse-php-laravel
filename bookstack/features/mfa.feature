@@ -37,9 +37,9 @@ Feature: Mfa
     Then the mfas are returned
 
   # evidence: ev-4fcda681a0 routes/web.php:336
-  @query:VerifyMfa @confidence:inferred
-  Scenario: Verify a mfa
+  @query:ViewIfy @confidence:inferred
+  Scenario: View the ify
     # evidence: ev-4fcda681a0 routes/web.php:336
-    When the user verifies a mfa
+    When the user views the ify
     # evidence: ev-79dc333596 routes/web.php:336
-    Then the mfa is returned
+    Then the ify is returned

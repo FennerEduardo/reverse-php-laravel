@@ -7,22 +7,22 @@ Feature: RecycleBin
   Operations found in the code: GET /settings/recycle-bin, DELETE /settings/recycle-bin/{id}, GET /settings/recycle-bin/{id}/destroy, GET /settings/recycle-bin/{id}/restore, POST /settings/recycle-bin/{id}/restore, POST /settings/recycle-bin/empty.
 
   # evidence: ev-82c6785d1c routes/web.php:241
-  @query:ListRecycleBins @confidence:strong
-  Scenario: List the recycle bins
+  @query:ListRecycleBines @confidence:strong
+  Scenario: List the recycle bines
     # evidence: ev-f73914bc6e routes/web.php:241
     Given a signed-in user
     # evidence: ev-82c6785d1c routes/web.php:241
-    When the user lists the recycle bins
+    When the user lists the recycle bines
     # evidence: ev-f9e4d284e2 routes/web.php:241
-    Then the recycle bins are returned
+    Then the recycle bines are returned
 
   # evidence: ev-82c6785d1c routes/web.php:241
-  @query:ListRecycleBins @confidence:strong
-  Scenario: An unauthenticated user cannot list the recycle bins
+  @query:ListRecycleBines @confidence:strong
+  Scenario: An unauthenticated user cannot list the recycle bines
     # evidence: ev-f73914bc6e routes/web.php:241
     Given a user who is not signed in
     # evidence: ev-82c6785d1c routes/web.php:241
-    When the user lists the recycle bins
+    When the user lists the recycle bines
     # evidence: ev-f73914bc6e routes/web.php:241
     Then the request is denied as unauthorized
 
@@ -54,7 +54,7 @@ Feature: RecycleBin
     # evidence: ev-5c00f00050 routes/web.php:243
     Given a signed-in user
     # evidence: ev-1f9d67857a routes/web.php:243
-    And an existing destroy recycle bin form
+    And an existing recycle bin
     # evidence: ev-1f9d67857a routes/web.php:243
     When the user shows the destroy recycle bin form
     # evidence: ev-fac25614a2 routes/web.php:243
@@ -76,7 +76,7 @@ Feature: RecycleBin
     # evidence: ev-356d900491 routes/web.php:245
     Given a signed-in user
     # evidence: ev-7eab715327 routes/web.php:245
-    And an existing restore recycle bin form
+    And an existing recycle bin
     # evidence: ev-7eab715327 routes/web.php:245
     When the user shows the restore recycle bin form
     # evidence: ev-84ee3603cb routes/web.php:245

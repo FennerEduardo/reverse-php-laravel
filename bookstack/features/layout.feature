@@ -12,7 +12,7 @@ Feature: Layout
     # evidence: ev-39ff5761c0 routes/web.php:284
     Given a signed-in user
     # evidence: ev-3303dc67f2 routes/web.php:284
-    And an existing edit layout form
+    And an existing layout
     # evidence: ev-3303dc67f2 routes/web.php:284
     When the user shows the edit layout form
     # evidence: ev-9abbfd2d73 routes/web.php:284
@@ -60,7 +60,7 @@ Feature: Layout
     # evidence: ev-37eec339f3 routes/web.php:286
     When the user resets the layout
     # evidence: ev-5065fcfba4 routes/web.php:286
-    Then the layout is reseted
+    Then the layout is reset
 
   # evidence: ev-37eec339f3 routes/web.php:286
   @command:ResetLayout @confidence:strong

@@ -1,5 +1,5 @@
 {
-  "ghkVersion": "3.3.1+d1d2196",
+  "ghkVersion": "3.7.0+bf7e654",
   "repository": "https://codeberg.org/bookstack/bookstack",
   "commit": "0b6b667e0d84ebb3406de6de9fadbf4230c29c0b",
   "files": 2303,
@@ -12,7 +12,7 @@
     {
       "id": "laravel/routes",
       "maturity": "beta",
-      "evidence": 909,
+      "evidence": 1324,
       "plugin": "@gherkin-ai/reverse-laravel"
     },
     {
@@ -27,10 +27,14 @@
     }
   ],
   "counts": {
-    "authorization-rule": 219,
+    "authorization-rule": 357,
+    "entity": 33,
     "error-condition": 1,
+    "external-integration": 9,
     "http-endpoint": 344,
+    "input-contract": 38,
     "state-value": 1,
-    "success-response": 344
+    "success-response": 344,
+    "validation-rule": 178
   }
 }

@@ -5,6 +5,7 @@
 @aggregate:Import
 Feature: Import
   Operations found in the code: GET /api/imports, POST /api/imports, DELETE /api/imports/{id}, GET /api/imports/{id}, POST /api/imports/{id}, GET /import, POST /import, DELETE /import/{id}, GET /import/{id}, POST /import/{id}.
+  References: User.
 
   # evidence: ev-76f2151285 routes/api.php:93
   @query:ListImports @confidence:inferred
@@ -75,8 +76,10 @@ Feature: Import
   Scenario: Upload an import
     # evidence: ev-c757776e63 routes/web.php:222
     Given a signed-in user
-    # evidence: ev-41fa6b269b routes/web.php:222
-    When the user uploads an import
+    # evidence: ev-41fa6b269b routes/web.php:222, ev-4d02bd67fb app/Exports/Controllers/ImportController.php:42
+    When the user uploads an import with
+      | field | rules    |
+      | file  | required |
     # evidence: ev-b96cf05549 routes/web.php:222
     Then the import is uploaded
 
@@ -89,6 +92,16 @@ Feature: Import
     When the user uploads an import
     # evidence: ev-c757776e63 routes/web.php:222
     Then the request is denied as unauthorized
+
+  # evidence: ev-41fa6b269b routes/web.php:222
+  @command:UploadImport @confidence:strong
+  Scenario: Uploading an import is rejected when file is missing
+    # evidence: ev-c757776e63 routes/web.php:222
+    Given a signed-in user
+    # evidence: ev-41fa6b269b routes/web.php:222
+    When the user uploads an import
+    # evidence: ev-5295bf4d96 app/Exports/Controllers/ImportController.php:45
+    Then the request is rejected because the file is missing
 
   # evidence: ev-a12f69bf0c routes/web.php:225
   @command:DeleteImport @confidence:strong
@@ -139,10 +152,29 @@ Feature: Import
   Scenario: Create the import import
     # evidence: ev-c8791c4077 routes/web.php:224
     Given a signed-in user
-    # evidence: ev-27a65a7528 routes/web.php:224
-    When the user creates the import import
+    # evidence: ev-27a65a7528 routes/web.php:224, ev-db6c558e1f app/Exports/Controllers/ImportController.php:77
+    When the user creates the import import with
+      | field  | rules            |
+      | parent | required, string |
     # evidence: ev-e4a4c67b23 routes/web.php:224
     Then the import import is created
+
+  # evidence: ev-27a65a7528 routes/web.php:224
+  @command:CreateImportImport @confidence:strong
+  Scenario Outline: Creating the import import is rejected when a field is invalid
+    # evidence: ev-c8791c4077 routes/web.php:224
+    Given a signed-in user
+    # evidence: ev-27a65a7528 routes/web.php:224
+    When the user creates the import import
+    # evidence: ev-4d1ea01e65 app/Exports/Controllers/ImportController.php:85, ev-ceb2bda8ba app/Exports/Controllers/ImportController.php:85
+    Then the request is rejected because the <field> is <problem>
+
+    Examples:
+      | field  | problem    |
+      # evidence: ev-ceb2bda8ba app/Exports/Controllers/ImportController.php:85
+      | parent | missing    |
+      # evidence: ev-4d1ea01e65 app/Exports/Controllers/ImportController.php:85
+      | parent | not a text |
 
   # evidence: ev-27a65a7528 routes/web.php:224
   @command:CreateImportImport @confidence:strong

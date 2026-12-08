@@ -21,7 +21,17 @@ Feature: UserInvite
   Scenario: Set the password
     # evidence: ev-6e1a2923ec routes/web.php:379
     Given an existing password
-    # evidence: ev-6e1a2923ec routes/web.php:379
-    When the user sets the password
+    # evidence: ev-6e1a2923ec routes/web.php:379, ev-94e92b7449 app/Access/Controllers/UserInviteController.php:57
+    When the user sets the password with
+      | field    | rules    |
+      | password | required |
     # evidence: ev-0c6482746b routes/web.php:379
     Then the password is set
+
+  # evidence: ev-6e1a2923ec routes/web.php:379
+  @command:SetPassword @confidence:strong
+  Scenario: Setting the password is rejected when password is missing
+    # evidence: ev-6e1a2923ec routes/web.php:379
+    When the user sets the password
+    # evidence: ev-21dc94a492 app/Access/Controllers/UserInviteController.php:60
+    Then the request is rejected because the password is missing

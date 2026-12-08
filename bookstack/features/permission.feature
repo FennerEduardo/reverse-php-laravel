@@ -4,7 +4,7 @@
 @reverse-engineered @characterization @needs-review
 @aggregate:Permission
 Feature: Permission
-  Operations found in the code: GET /books/{bookSlug}/chapter/{chapterSlug}/permissions, PUT /books/{bookSlug}/chapter/{chapterSlug}/permissions, GET /books/{bookSlug}/page/{pageSlug}/permissions, PUT /books/{bookSlug}/page/{pageSlug}/permissions, GET /books/{bookSlug}/permissions, PUT /books/{bookSlug}/permissions, GET /permissions/form-row/{entityType}/{roleId}, GET /shelves/{slug}/permissions, PUT /shelves/{slug}/permissions.
+  Operations found in the code: GET /books/{bookSlug}/chapter/{chapterSlug}/permissions, PUT /books/{bookSlug}/chapter/{chapterSlug}/permissions, GET /books/{bookSlug}/page/{pageSlug}/permissions, PUT /books/{bookSlug}/page/{pageSlug}/permissions, GET /books/{bookSlug}/permissions, PUT /books/{bookSlug}/permissions.
 
   # evidence: ev-9a08b3163d routes/web.php:138
   @query:GetChapter @confidence:strong
@@ -136,70 +136,4 @@ Feature: Permission
     # evidence: ev-243eed1801 routes/web.php:75
     When the user updates the book
     # evidence: ev-15429801ee routes/web.php:75
-    Then the request is denied as unauthorized
-
-  # evidence: ev-e49b64b279 routes/web.php:232
-  @query:GetPermission @confidence:strong
-  Scenario: Retrieve the permission
-    # evidence: ev-0a91120782 routes/web.php:232
-    Given a signed-in user
-    # evidence: ev-e49b64b279 routes/web.php:232
-    And an existing permission
-    # evidence: ev-e49b64b279 routes/web.php:232
-    When the user retrieves the permission
-    # evidence: ev-592ac07103 routes/web.php:232
-    Then the permission is returned
-
-  # evidence: ev-e49b64b279 routes/web.php:232
-  @query:GetPermission @confidence:strong
-  Scenario: An unauthenticated user cannot retrieve the permission
-    # evidence: ev-0a91120782 routes/web.php:232
-    Given a user who is not signed in
-    # evidence: ev-e49b64b279 routes/web.php:232
-    When the user retrieves the permission
-    # evidence: ev-0a91120782 routes/web.php:232
-    Then the request is denied as unauthorized
-
-  # evidence: ev-93e69bf72d routes/web.php:56
-  @query:GetShelf @confidence:strong
-  Scenario: Retrieve the shelf
-    # evidence: ev-49033512f3 routes/web.php:56
-    Given a signed-in user
-    # evidence: ev-93e69bf72d routes/web.php:56
-    And an existing shelf
-    # evidence: ev-93e69bf72d routes/web.php:56
-    When the user retrieves the shelf
-    # evidence: ev-712ccc208a routes/web.php:56
-    Then the shelf is returned
-
-  # evidence: ev-93e69bf72d routes/web.php:56
-  @query:GetShelf @confidence:strong
-  Scenario: An unauthenticated user cannot retrieve the shelf
-    # evidence: ev-49033512f3 routes/web.php:56
-    Given a user who is not signed in
-    # evidence: ev-93e69bf72d routes/web.php:56
-    When the user retrieves the shelf
-    # evidence: ev-49033512f3 routes/web.php:56
-    Then the request is denied as unauthorized
-
-  # evidence: ev-40526a64dd routes/web.php:57
-  @command:UpdateShelf @confidence:strong
-  Scenario: Update the shelf
-    # evidence: ev-3e3f037e06 routes/web.php:57
-    Given a signed-in user
-    # evidence: ev-40526a64dd routes/web.php:57
-    And an existing shelf
-    # evidence: ev-40526a64dd routes/web.php:57
-    When the user updates the shelf
-    # evidence: ev-cd8224006e routes/web.php:57
-    Then the shelf is updated
-
-  # evidence: ev-40526a64dd routes/web.php:57
-  @command:UpdateShelf @confidence:strong
-  Scenario: An unauthenticated user cannot update the shelf
-    # evidence: ev-3e3f037e06 routes/web.php:57
-    Given a user who is not signed in
-    # evidence: ev-40526a64dd routes/web.php:57
-    When the user updates the shelf
-    # evidence: ev-3e3f037e06 routes/web.php:57
     Then the request is denied as unauthorized

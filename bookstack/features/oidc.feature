@@ -7,25 +7,25 @@ Feature: Oidc
   Operations found in the code: GET /oidc/callback, POST /oidc/login, POST /oidc/logout.
 
   # evidence: ev-e0d41928ba routes/web.php:374
-  @query:ListOidcs @confidence:inferred
-  Scenario: List the oidcs
+  @query:ListOidces @confidence:inferred
+  Scenario: List the oidces
     # evidence: ev-e0d41928ba routes/web.php:374
-    When the user lists the oidcs
+    When the user lists the oidces
     # evidence: ev-5eedf18e64 routes/web.php:374
-    Then the oidcs are returned
+    Then the oidces are returned
 
   # evidence: ev-77e9432c18 routes/web.php:373
-  @command:LoginOidc @confidence:inferred
-  Scenario: Login an oidc
+  @command:Login @confidence:inferred
+  Scenario: Log in
     # evidence: ev-77e9432c18 routes/web.php:373
-    When the user logins an oidc
+    When the user logs in
     # evidence: ev-e093b8e050 routes/web.php:373
-    Then the oidc is logged in
+    Then the user is logged in
 
   # evidence: ev-8a05b12e65 routes/web.php:375
-  @command:LogoutOidc @confidence:inferred
-  Scenario: Logout an oidc
+  @command:Logout @confidence:inferred
+  Scenario: Log out
     # evidence: ev-8a05b12e65 routes/web.php:375
-    When the user logouts an oidc
+    When the user logs out
     # evidence: ev-660b05faad routes/web.php:375
-    Then the oidc is logged out
+    Then the user is logged out

@@ -5,6 +5,7 @@
 @aggregate:ApiToken
 Feature: ApiToken
   Operations found in the code: DELETE /api-tokens/{userId}/{tokenId}, GET /api-tokens/{userId}/{tokenId}, PUT /api-tokens/{userId}/{tokenId}, GET /api-tokens/{userId}/{tokenId}/delete, GET /api-tokens/{userId}/create, POST /api-tokens/{userId}/create.
+  References: User.
 
   # evidence: ev-c6059a548c routes/web.php:294
   @command:DeleteApiToken @confidence:strong
@@ -34,7 +35,7 @@ Feature: ApiToken
     # evidence: ev-61ccf5fb11 routes/web.php:291
     Given a signed-in user
     # evidence: ev-0ad22b3874 routes/web.php:291
-    And an existing edit api token form
+    And an existing api token
     # evidence: ev-0ad22b3874 routes/web.php:291
     When the user shows the edit api token form
     # evidence: ev-64745a2671 routes/web.php:291
@@ -73,24 +74,24 @@ Feature: ApiToken
     Then the request is denied as unauthorized
 
   # evidence: ev-285e9b2ff0 routes/web.php:293
-  @query:ShowDeleteApiTokenForm @confidence:strong
-  Scenario: Show the delete api token form
+  @command:DeleteApiTokenDelete @confidence:strong
+  Scenario: Delete the api token delete
     # evidence: ev-d32164b212 routes/web.php:293
     Given a signed-in user
     # evidence: ev-285e9b2ff0 routes/web.php:293
-    And an existing delete api token form
+    And an existing api token delete
     # evidence: ev-285e9b2ff0 routes/web.php:293
-    When the user shows the delete api token form
+    When the user deletes the api token delete
     # evidence: ev-682e2746cc routes/web.php:293
-    Then the delete api token form is returned
+    Then the api token delete is deleted
 
   # evidence: ev-285e9b2ff0 routes/web.php:293
-  @query:ShowDeleteApiTokenForm @confidence:strong
-  Scenario: An unauthenticated user cannot show the delete api token form
+  @command:DeleteApiTokenDelete @confidence:strong
+  Scenario: An unauthenticated user cannot delete the api token delete
     # evidence: ev-d32164b212 routes/web.php:293
     Given a user who is not signed in
     # evidence: ev-285e9b2ff0 routes/web.php:293
-    When the user shows the delete api token form
+    When the user deletes the api token delete
     # evidence: ev-d32164b212 routes/web.php:293
     Then the request is denied as unauthorized
 
@@ -100,7 +101,7 @@ Feature: ApiToken
     # evidence: ev-f34246e0d8 routes/web.php:289
     Given a signed-in user
     # evidence: ev-0ab8ec0b33 routes/web.php:289
-    And an existing create api token form
+    And an existing api token
     # evidence: ev-0ab8ec0b33 routes/web.php:289
     When the user shows the create api token form
     # evidence: ev-ac9163ce34 routes/web.php:289

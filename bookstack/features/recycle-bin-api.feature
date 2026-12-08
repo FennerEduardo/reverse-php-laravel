@@ -7,12 +7,12 @@ Feature: RecycleBinApi
   Operations found in the code: GET /api/recycle-bin, DELETE /api/recycle-bin/{deletionId}, PUT /api/recycle-bin/{deletionId}.
 
   # evidence: ev-4b7f6a532e routes/api.php:99
-  @query:ViewRecycleBinPage @confidence:inferred
-  Scenario: View the recycle bin page
+  @query:ListRecycleBinApis @confidence:inferred
+  Scenario: List the recycle bin apis
     # evidence: ev-4b7f6a532e routes/api.php:99
-    When the user views the recycle bin page
+    When the user lists the recycle bin apis
     # evidence: ev-3a08818a07 routes/api.php:99
-    Then the recycle bin page is returned
+    Then the recycle bin apis are returned
 
   # evidence: ev-e094d24e65 routes/api.php:101
   @command:DeleteRecycleBinApi @confidence:inferred

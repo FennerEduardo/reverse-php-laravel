@@ -10,7 +10,7 @@ Reverse-engineering evidence for [gherkin-ai](https://github.com/FennerEduardo/g
 
 | Application | Upstream repository | Pinned commit | Operations |
 |---|---|---|---|
-| [laravel-realworld-example-app](laravel-realworld-example-app/) | https://github.com/gothinkster/laravel-realworld-example-app | `e45c37c8a5` | 22 |
+| [laravel-realworld-example-app](laravel-realworld-example-app/) | https://github.com/gothinkster/laravel-realworld-example-app | `e45c37c8a5` | 21 |
 | [bookstack](bookstack/) | https://codeberg.org/bookstack/bookstack | `0b6b667e0d` | 344 |
 
 ## Reproduce

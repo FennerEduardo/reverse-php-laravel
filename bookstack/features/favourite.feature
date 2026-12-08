@@ -5,6 +5,7 @@
 @aggregate:Favourite
 Feature: Favourite
   Operations found in the code: GET /favourites, POST /favourites/add, POST /favourites/remove.
+  References: JointPermission.
 
   # evidence: ev-e8bc12961a routes/web.php:213
   @query:ListFavourites @confidence:strong

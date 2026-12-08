@@ -5,6 +5,7 @@
 @aggregate:Tag
 Feature: Tag
   Operations found in the code: GET /api/tags.
+  References: Article.
 
   # evidence: ev-9682d80c7a routes/api.php:42
   @query:ListTags @confidence:inferred

@@ -4,7 +4,48 @@
 @reverse-engineered @characterization @needs-review
 @aggregate:Tag
 Feature: Tag
-  Operations found in the code: GET /api/tags/values-for-name, GET /tags.
+  Operations found in the code: GET /ajax/tags/suggest/names, GET /ajax/tags/suggest/values, GET /api/tags/values-for-name, GET /tags.
+  References: JointPermission.
+
+  # evidence: ev-12089d7fb1 routes/web.php:182
+  @query:GetNameSuggestions @confidence:strong
+  Scenario: Retrieve the name suggestions
+    # evidence: ev-d08824a270 routes/web.php:182
+    Given a signed-in user
+    # evidence: ev-12089d7fb1 routes/web.php:182
+    When the user retrieves the name suggestions
+    # evidence: ev-81e3c2895b routes/web.php:182
+    Then the name suggestions is returned
+
+  # evidence: ev-12089d7fb1 routes/web.php:182
+  @query:GetNameSuggestions @confidence:strong
+  Scenario: An unauthenticated user cannot retrieve the name suggestions
+    # evidence: ev-d08824a270 routes/web.php:182
+    Given a user who is not signed in
+    # evidence: ev-12089d7fb1 routes/web.php:182
+    When the user retrieves the name suggestions
+    # evidence: ev-d08824a270 routes/web.php:182
+    Then the request is denied as unauthorized
+
+  # evidence: ev-180137ef6f routes/web.php:183
+  @query:GetValueSuggestions @confidence:strong
+  Scenario: Retrieve the value suggestions
+    # evidence: ev-48d5284bee routes/web.php:183
+    Given a signed-in user
+    # evidence: ev-180137ef6f routes/web.php:183
+    When the user retrieves the value suggestions
+    # evidence: ev-35a9729b99 routes/web.php:183
+    Then the value suggestions is returned
+
+  # evidence: ev-180137ef6f routes/web.php:183
+  @query:GetValueSuggestions @confidence:strong
+  Scenario: An unauthenticated user cannot retrieve the value suggestions
+    # evidence: ev-48d5284bee routes/web.php:183
+    Given a user who is not signed in
+    # evidence: ev-180137ef6f routes/web.php:183
+    When the user retrieves the value suggestions
+    # evidence: ev-48d5284bee routes/web.php:183
+    Then the request is denied as unauthorized
 
   # evidence: ev-9cb3b6dbc0 routes/api.php:116
   @query:ListValues @confidence:inferred

@@ -7,25 +7,25 @@ Feature: Login
   Operations found in the code: GET /login, POST /login, POST /logout.
 
   # evidence: ev-21a1941711 routes/web.php:349
-  @query:ViewLoginPage @confidence:inferred
-  Scenario: View the login page
+  @query:ListLogines @confidence:inferred
+  Scenario: List the logines
     # evidence: ev-21a1941711 routes/web.php:349
-    When the user views the login page
+    When the user lists the logines
     # evidence: ev-49d47361d5 routes/web.php:349
-    Then the login page is returned
+    Then the logines are returned
 
   # evidence: ev-4b67ea6a58 routes/web.php:350
-  @command:LoginLogin @confidence:inferred
-  Scenario: Login a login
+  @command:Login @confidence:inferred
+  Scenario: Log in
     # evidence: ev-4b67ea6a58 routes/web.php:350
-    When the user logins a login
+    When the user logs in
     # evidence: ev-5a9ca480dc routes/web.php:350
-    Then the login is logged in
+    Then the user is logged in
 
   # evidence: ev-595653cbbf routes/web.php:351
-  @command:LogoutLogin @confidence:inferred
-  Scenario: Logout a login
+  @command:Logout @confidence:inferred
+  Scenario: Log out
     # evidence: ev-595653cbbf routes/web.php:351
-    When the user logouts a login
+    When the user logs out
     # evidence: ev-9e338f5c8c routes/web.php:351
-    Then the login is logged out
+    Then the user is logged out

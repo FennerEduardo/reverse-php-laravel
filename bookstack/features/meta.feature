@@ -4,7 +4,15 @@
 @reverse-engineered @characterization @needs-review
 @aggregate:Meta
 Feature: Meta
-  Operations found in the code: GET /manifest.json, GET /opensearch.xml.
+  Operations found in the code: GET /licenses, GET /manifest.json, GET /opensearch.xml.
+
+  # evidence: ev-feceed9585 routes/web.php:30
+  @query:ListMetas @confidence:inferred
+  Scenario: List the metas
+    # evidence: ev-feceed9585 routes/web.php:30
+    When the user lists the metas
+    # evidence: ev-51478c7380 routes/web.php:30
+    Then the metas are returned
 
   # evidence: ev-21866847d4 routes/web.php:29
   @query:ViewManifestPage @confidence:inferred
@@ -15,9 +23,9 @@ Feature: Meta
     Then the manifest page is returned
 
   # evidence: ev-83b657d420 routes/web.php:31
-  @query:ViewOpensearchPage @confidence:inferred
-  Scenario: View the opensearch page
+  @query:OpenSearch @confidence:inferred
+  Scenario: Open a search
     # evidence: ev-83b657d420 routes/web.php:31
-    When the user views the opensearch page
+    When the user opens a search
     # evidence: ev-561728df95 routes/web.php:31
-    Then the opensearch page is returned
+    Then the search is returned
