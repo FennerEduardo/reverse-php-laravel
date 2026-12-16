@@ -1,6 +1,6 @@
 # reverse-php-laravel
 
-Reverse-engineering evidence for [gherkin-ai](https://github.com/FennerEduardo/gherkin-ai) (`3.7.0`) on **PHP / Laravel**.
+Reverse-engineering evidence for [gherkin-ai](https://github.com/FennerEduardo/gherkin-ai) (`3.8.0`) on **PHP / Laravel**.
 
 - **Analyzers:** `laravel/routes` (plugin)
 - **Availability:** Analyzed via `@gherkin-ai/reverse-laravel` (commercial maintained plugin; frozen Apache-2.0 community snapshot in `gherkin-ai/community/reverse-laravel`).
@@ -16,7 +16,7 @@ Reverse-engineering evidence for [gherkin-ai](https://github.com/FennerEduardo/g
 ## Reproduce
 
 ```bash
-npm install -g gherkin-ai@3.7.0
+npm install -g gherkin-ai@3.8.0
 git clone <upstream-repository> && cd <repo> && git checkout <pinned-commit>
 ghk reverse scan && ghk reverse propose
 ```
